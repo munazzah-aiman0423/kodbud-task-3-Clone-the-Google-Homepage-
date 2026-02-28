@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #fff;
+        }
+
+        /* Header Navigation */
+        header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 15px 20px;
+            gap: 15px;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #202124;
+            font-size: 13px;
+            line-height: 24px;
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        .apps-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .apps-icon:hover {
+            background-color: rgba(60, 64, 67, 0.08);
+        }
+
+        .apps-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #5f6368;
+        }
+
+        .sign-in-btn {
+            background-color: #1a73e8;
+            color: white !important;
+            padding: 9px 23px !important;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.25px;
+            text-decoration: none !important;
+            line-height: 16px !important;
+            margin-left: 8px;
+        }
+
+        .sign-in-btn:hover {
+            background-color: #1557b0;
+            box-shadow: 0 1px 2px 0 rgba(66, 133, 244, 0.3), 0 1px 3px 1px rgba(66, 133, 244, 0.15);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 160px;
+            padding-bottom: 20px;
+        }
+
+        /* Google Logo */
+        .logo-container {
+            margin-bottom: 25px;
+            height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .google-logo {
+            font-size: 90px;
+            font-weight: 500;
+            letter-spacing: -3px;
+            font-family: 'Product Sans', Arial, sans-serif;
+        }
+
+        .google-logo .g-blue { color: #4285F4; }
+        .google-logo .o-red { color: #EA4335; }
+        .google-logo .o-yellow { color: #FBBC05; }
+        .google-logo .g-green { color: #34A853; }
+        .google-logo .l-blue { color: #EA4335; }
+        .google-logo .e-red { color: #FBBC05; }
+
+        /* Search Bar Container */
+        .search-container {
+            width: 100%;
+            max-width: 584px;
+            padding: 0 20px;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 44px;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            padding: 0 15px;
+            box-shadow: none;
+            transition: box-shadow 0.2s;
+        }
+
+        .search-box:hover,
+        .search-box:focus-within {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+            border-color: rgba(223, 225, 229, 0);
+        }
+
+        .search-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 13px;
+            fill: #9aa0a6;
+            flex-shrink: 0;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: #202124;
+            background: transparent;
+            height: 100%;
+        }
+
+        .search-input::placeholder {
+            color: transparent;
+        }
+
+        .search-actions {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding-left: 8px;
+        }
+
+        .mic-icon,
+        .camera-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Buttons */
+        .buttons-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            height: 36px;
+            padding: 0 16px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+
+        .btn:hover {
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+            color: #202124;
+        }
+
+        /* Language Text */
+        .language-text {
+            font-size: 13px;
+            color: #4d5156;
+            line-height: 28px;
+        }
+
+        .language-text a {
+            color: #1a0dab;
+            text-decoration: none;
+            padding: 0 3px;
+        }
+
+        .language-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f2f2f2;
+            color: #70757a;
+        }
+
+        .footer-country {
+            padding: 15px 30px;
+            border-bottom: 1px solid #dadce0;
+            font-size: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .footer-left,
+        .footer-right {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #70757a;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 15px;
+            display: block;
+            white-space: nowrap;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 650px) {
+            .footer-links {
+                justify-content: center;
+            }
+            
+            .footer-left,
+            .footer-right {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 584px) {
+            main {
+                padding-top: 100px;
+            }
+            
+            .google-logo {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#">Gmail</a>
+        <a href="#">Images</a>
+        <div class="apps-icon" title="Google apps">
+            <svg viewBox="0 0 24 24">
+                <path d="M6,8c1.1,0,2-0.9,2-2s-0.9-2-2-2S4,5.1,4,6S4.9,8,6,8z M12,20c1.1,0,2-0.9,2-2s-0.9-2-2-2s-2,0.9-2,2S10.9,20,12,20z M6,20c1.1,0,2-0.9,2-2s-0.9-2-2-2S4,17.1,4,18S4.9,20,6,20z M6,14c1.1,0,2-0.9,2-2s-0.9-2-2-2S4,11.1,4,12S4.9,14,6,14z M12,14c1.1,0,2-0.9,2-2s-0.9-2-2-2s-2,0.9-2,2S10.9,14,12,14z M18,6c0,1.1,0.9,2,2,2s2-0.9,2-2s-0.9-2-2-2S18,4.9,18,6z M12,8c1.1,0,2-0.9,2-2s-0.9-2-2-2s-2,0.9-2,2S10.9,8,12,8z M18,14c0,1.1,0.9,2,2,2s2-0.9,2-2s-0.9-2-2-2S18,12.9,18,14z M18,20c0,1.1,0.9,2,2,2s2-0.9,2-2s-0.9-2-2-2S18,18.9,18,20z"/>
+            </svg>
+        </div>
+        <a href="#" class="sign-in-btn">Sign in</a>
+    </header>
+
+    <main>
+        <div class="logo-container">
+            <div class="google-logo">
+                <span class="g-blue">G</span><span class="o-red">o</span><span class="o-yellow">o</span><span class="g-green">g</span><span class="l-blue">l</span><span class="e-red">e</span>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24">
+                    <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <input type="text" class="search-input" autofocus>
+                <div class="search-actions">
+                    <svg class="mic-icon" viewBox="0 0 24 24">
+                        <path fill="#4285f4" d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                        <path fill="#34a853" d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                    </svg>
+                    <svg class="camera-icon" viewBox="0 0 24 24">
+                        <path fill="#4285f4" d="M12 15.2A3.2 3.2 0 1 1 15.2 12 3.2 3.2 0 0 1 12 15.2zm0-4.8A1.6 1.6 0 1 0 13.6 12 1.6 1.6 0 0 0 12 10.4z"/>
+                        <path fill="#ea4335" d="M20 4h-3.17L15 2H9L7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H4V6h4.05l1.83-2h4.24l1.83 2H20z"/>
+                        <path fill="#fbbc04" d="M12 17.2a5.2 5.2 0 1 1 5.2-5.2 5.2 5.2 0 0 1-5.2 5.2zm0-8.8a3.6 3.6 0 1 0 3.6 3.6 3.6 3.6 0 0 0-3.6-3.6z"/>
+                        <path fill="#34a853" d="M12 17.2a5.2 5.2 0 1 1 5.2-5.2h1.6a6.8 6.8 0 1 0-6.8 6.8v-1.6z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <button class="btn">Google Search</button>
+            <button class="btn">I'm Feeling Lucky</button>
+        </div>
+
+        <div class="language-text">
+            Google offered in: <a href="#">Français</a> <a href="#">Español</a> <a href="#">中文 (简体)</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-country">United States</div>
+        <div class="footer-links">
+            <div class="footer-left">
+                <a href="#">About</a>
+                <a href="#">Advertising</a>
+                <a href="#">Business</a>
+                <a href="#">How Search works</a>
+            </div>
+            <div class="footer-right">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Settings</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
